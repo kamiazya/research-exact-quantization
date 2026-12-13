@@ -37,7 +37,7 @@ In [`ExactQuantization/Basic.lean`](ExactQuantization/Basic.lean):
 
 Theorems are in [`ExactQuantization/Theorems.lean`](ExactQuantization/Theorems.lean); all assume `0 < h`
 except (a). "Proof written" means a complete Lean proof without `sorry` is in the repository; it counts as
-proved only after CI (`lake build` and the axiom check) passes on the commit. All theorems below passed CI (`lake build` and the axiom check: only `propext`, `Classical.choice`, `Quot.sound`) at commit `05553434382e6d7063098ce2cecb853a84880f6f`.
+proved only after CI (`lake build` and the axiom check) passes on the commit. All theorems below passed CI (`lake build` and the axiom check: only `propext`, `Classical.choice`, `Quot.sound`) at commit `536bfd196902434e0135f4cc2150187bc42787bf`.
 
 | | claim | Lean name | status |
 |---|---|---|---|
