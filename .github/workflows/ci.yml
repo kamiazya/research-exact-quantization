@@ -12,6 +12,6 @@ permissions:
 jobs:
   lean:
     # Pinned by full commit SHA; ci-ref must be the same SHA.
-    uses: kamiazya/shared-research-ci/.github/workflows/lean.yml@6cc263709a7f8a2aa9a6374d9446128eb680bd2b
+    uses: kamiazya/shared-research-ci/.github/workflows/lean.yml@d08cf4711eba73281f697bc8ba3427ca785e0fe8
     with:
-      ci-ref: 6cc263709a7f8a2aa9a6374d9446128eb680bd2b
+      ci-ref: d08cf4711eba73281f697bc8ba3427ca785e0fe8
