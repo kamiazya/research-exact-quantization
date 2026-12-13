@@ -1,0 +1,17 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    # Pinned by full commit SHA; ci-ref must be the same SHA.
+    uses: kamiazya/shared-research-ci/.github/workflows/lean.yml@6cc263709a7f8a2aa9a6374d9446128eb680bd2b
+    with:
+      ci-ref: 6cc263709a7f8a2aa9a6374d9446128eb680bd2b

@@ -1,0 +1,6 @@
+name = "ExactQuantization"
+version = "0.1.0"
+defaultTargets = ["ExactQuantization"]
+
+[[lean_lib]]
+name = "ExactQuantization"
