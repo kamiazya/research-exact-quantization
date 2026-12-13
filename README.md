@@ -81,10 +81,10 @@ The toolchain is in [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.36.
 
 ## CI
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) calls the reusable workflow
-`kamiazya/shared-research-ci/.github/workflows/lean.yml`, pinned by full commit SHA. It runs `lake build`
-and checks with `axioms.lean` that no theorem depends on `sorryAx` or on an axiom outside `propext`,
-`Classical.choice`, and `Quot.sound`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) uses no actions. It installs elan with an installer
+checked by SHA-256, runs `lake build`, and runs [`scripts/check_axioms.py`](scripts/check_axioms.py) on
+`axioms.lean`, which fails if a theorem depends on `sorryAx` or on an axiom outside `propext`,
+`Classical.choice`, and `Quot.sound`. The script's own tests run first.
 
 ## License
 
