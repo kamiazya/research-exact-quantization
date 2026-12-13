@@ -37,20 +37,20 @@ In [`ExactQuantization/Basic.lean`](ExactQuantization/Basic.lean):
 
 Theorems are in [`ExactQuantization/Theorems.lean`](ExactQuantization/Theorems.lean); all assume `0 < h`
 except (a). "Proof written" means a complete Lean proof without `sorry` is in the repository; it counts as
-proved only after CI (`lake build` and the axiom check) passes on the commit. No Lean run has been made yet.
+proved only after CI (`lake build` and the axiom check) passes on the commit. All theorems below passed CI (`lake build` and the axiom check: only `propext`, `Classical.choice`, `Quot.sound`) at commit `05553434382e6d7063098ce2cecb853a84880f6f`.
 
 | | claim | Lean name | status |
 |---|---|---|---|
-| (a) | `∃ k : Int, quantize h m x = h * k` (any `h`) | `quantize_mem_grid` | proof written, not yet checked |
-| (b) | `quantize h m (quantize h m x) = quantize h m x` | `quantize_idem` | proof written, not yet checked |
-| (c) | floor: `q ≤ x ∧ x - q < h` | `quantize_floor_error` | proof written, not yet checked |
-| (c) | ceil: `x ≤ q ∧ q - x < h` | `quantize_ceil_error` | proof written, not yet checked |
-| (c) | toward zero: for `0 ≤ x` as floor, for `x < 0` as ceil | `quantize_towardZero_error` | proof written, not yet checked |
-| (c) | away from zero: for `0 ≤ x` as ceil, for `x < 0` as floor | `quantize_awayFromZero_error` | proof written, not yet checked |
-| (c) | nearest modes: `Rat.abs (q - x) ≤ h / 2` | `quantize_nearestTies{Even,Away,Up,Down}_error` | proof written, not yet checked |
-| (d) | `x ≤ y → quantize h m x ≤ quantize h m y`, every mode | `quantize_mono` | proof written, not yet checked |
-| (e) | `quantize h m (-x) = -quantize h m.neg x`, every mode | `quantize_neg` | proof written, not yet checked |
-| (f) | rounding to `1/100` then `1/10` (ties away) can differ from rounding directly to `1/10`: `x = 45/1000` gives `1/10` vs `0` | `example`s in `Examples.lean` | checked by `decide +kernel` when built |
+| (a) | `∃ k : Int, quantize h m x = h * k` (any `h`) | `quantize_mem_grid` | proved |
+| (b) | `quantize h m (quantize h m x) = quantize h m x` | `quantize_idem` | proved |
+| (c) | floor: `q ≤ x ∧ x - q < h` | `quantize_floor_error` | proved |
+| (c) | ceil: `x ≤ q ∧ q - x < h` | `quantize_ceil_error` | proved |
+| (c) | toward zero: for `0 ≤ x` as floor, for `x < 0` as ceil | `quantize_towardZero_error` | proved |
+| (c) | away from zero: for `0 ≤ x` as ceil, for `x < 0` as floor | `quantize_awayFromZero_error` | proved |
+| (c) | nearest modes: `Rat.abs (q - x) ≤ h / 2` | `quantize_nearestTies{Even,Away,Up,Down}_error` | proved |
+| (d) | `x ≤ y → quantize h m x ≤ quantize h m y`, every mode | `quantize_mono` | proved |
+| (e) | `quantize h m (-x) = -quantize h m.neg x`, every mode | `quantize_neg` | proved |
+| (f) | rounding to `1/100` then `1/10` (ties away) can differ from rounding directly to `1/10`: `x = 45/1000` gives `1/10` vs `0` | `example`s in `Examples.lean` | checked by `decide +kernel` (builds in CI) |
 | (g) | rounding to `1/100` then `1/20` (nearest modes) equals rounding directly to `1/20` | — | not proved; no counterexample found by a search outside Lean (all multiples of `1/100000` in `[-2, 2]`, ties-away and ties-even) |
 
 Here `q = quantize h m x`. Worked values for `h = 1/100`, `1/20`, `1` are `example`s in
